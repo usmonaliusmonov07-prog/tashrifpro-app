@@ -2,7 +2,12 @@
 
 Tashkilotlarga sotish maqsadida ishlab chiqilgan **haqiqiy backendga ulanadigan** o‘zbekcha, responsive veb-ilovaning ilk ishlaydigan versiyasi.
 
-> **Muhim:** bu tayyor backend ma’lumotlariga ulangan sayt emas. Jonli ishlatish uchun **o‘zingizning Supabase loyihangiz** va uning ruxsat etilgan **publishable API key** qiymati kerak. Ilova Supabase sozlanmaguncha sozlash ko‘rsatmasini ko‘rsatadi. Ma’lumotlar sun’iy demo ro‘yxatda saqlanmaydi.
+> **Muhim:** ilova Supabase loyihasiga ulangan. Ishlashi uchun Supabase'da `schema.sql` bajarilgan, Email autentifikatsiyasi yoqilgan va redirect manzillari sozlangan bo‘lishi kerak. Publishable kalit brauzerda ko‘rinishi uchun mo‘ljallangan; **secret/service_role kalit**, Postgres paroli va shaxsiy tokenlarni hech qachon frontendga qo‘ymang.
+
+## Jonli saytlar
+
+- **Netlify:** https://tashrifpro.netlify.app/
+- **GitHub Pages:** https://usmonaliusmonov07-prog.github.io/tashrifpro-app/
 
 ## Funksiyalar
 
@@ -20,18 +25,18 @@ Tashkilotlarga sotish maqsadida ishlab chiqilgan **haqiqiy backendga ulanadigan*
 
 ## 1. Supabase tayyorlash
 
-1. https://supabase.com/dashboard/ saytiga kiring, yangi loyiha (`New project`) yarating.
-2. Loyihada **SQL Editor** ochib, `schema.sql` dagi **barcha SQL** kodni nusxalang va **Run** bosing. Uni bir marta bo‘sh loyihada bajaring. SQL beshta asosiy jadval, audit, RLS va server funksiyalarini yaratadi.
+1. Mavjud Supabase loyihasi sozlangan. Yangi muhit uchun https://supabase.com/dashboard/ saytida loyiha (`New project`) yarating.
+2. Yangi/bo‘sh loyihada **SQL Editor** ochib, `schema.sql` dagi SQL kodni bir marta bajaring. Ishlayotgan bazada jadvallar yoki ma’lumotlar mavjud bo‘lsa, uni qayta bajarmang.
 3. **Authentication > Providers > Email**: email/login yoqilgan bo‘lsin. Email tasdiqlash ishlatsa, tasdiqlash xatlari kelishini tekshiring.
-4. **Project Settings > API Keys** yoki **Connect** qismidan **Project URL** hamda yangi **Publishable key** (`sb_publishable_...`) ni oling.
-5. `config.js` faylini ochib quyidagilarni kiriting:
+4. **Project Settings > API Keys** yoki **Connect** qismidan **Project URL** hamda **Publishable key** (`sb_publishable_...`) ni oling.
+5. Ushbu loyihaning `config.js` va `public-site/config.js` fayllari Supabase bilan sozlangan. Boshqa Supabase loyihasiga ulash kerak bo‘lsa, ikkala fayldagi URL va publishable keyni yangilang:
 
    ```js
    export const SUPABASE_URL = 'https://PROJECT_REF.supabase.co';
    export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_...';
    ```
 
-6. `SUPABASE_PUBLISHABLE_KEY` — brauzerda foydalanish uchun ruxsat etilgan ochiq kalit. **Secret key**, **service_role key**, Postgres paroli va shaxsiy tokenlarni bu faylga HECH QACHON qo‘ymang. Backend xavfsizligi **RLS + SQL funksiyalar** orqali ta’minlanadi.
+6. `SUPABASE_PUBLISHABLE_KEY` — brauzerda foydalanish uchun ruxsat etilgan ochiq kalit. **Secret key**, **service_role key**, Postgres paroli va shaxsiy tokenlarni bu fayllarga HECH QACHON qo‘ymang. Backend xavfsizligi **RLS + SQL funksiyalar** orqali ta’minlanadi.
 
 ## 2. Ishga tushirish
 
@@ -48,10 +53,15 @@ So‘ng `http://localhost:8000` ni oching. Ba’zi brauzerlar `file://` dan ES M
 ### Netlify'da joylashtirish
 
 1. `index.html`, `app.js`, `styles.css`, `config.js`, `netlify.toml` va `schema.sql` bo‘lgan loyiha papkasini tayyorlang. **`schema.sql` va `README.md` ni public deploy papkasiga qo‘shmang**, ular administrator va ishlab chiquvchi uchun; deploy uchun pastdagi `public-site` papkasidagi tayyor fayllardan foydalaning.
-2. https://app.netlify.com/drop orqali **`public-site/`** papkasini yuklang (yoki ZIP arxivni yuklang).
-3. Netlify bergan saytingiz havolasini oling.
-4. Supabase **Authentication > URL Configuration** bo‘limida **Site URL** ni Netlify saytingizning HTTPS havolasiga almashtiring, **Redirect URLs** ga kerakli domenni qo‘shing. Email tasdiqlash shu URL bilan ishlashi kerak.
-5. Login, yangi tashkilot va tashrif yaratishni to‘liq sinang.
+2. https://app.netlify.com/drop orqali **`public-site/`** papkasini yuklang (yoki ZIP arxivni yuklang). Mavjud sayt: https://tashrifpro.netlify.app/
+3. Supabase **Authentication > URL Configuration** bo‘limida Netlify havolasini **Site URL** va **Redirect URLs** ro‘yxatiga qo‘shing.
+4. Login, yangi tashkilot va tashrif yaratishni to‘liq sinang.
+
+### GitHub Pages'da joylashtirish
+
+- GitHub Actions har bir `main` branch push'idan so‘ng `public-site/` papkasini avtomatik deploy qiladi.
+- Jonli sayt: https://usmonaliusmonov07-prog.github.io/tashrifpro-app/
+- Supabase **Authentication > URL Configuration > Redirect URLs** ro‘yxatiga yuqoridagi GitHub Pages manzilini ham qo‘shing; Netlify manzilini ham qoldiring. Agar GitHub Pages asosiy sayt bo‘lsa, **Site URL** ni ham shu manzilga o‘zgartiring.
 
 **Kodlarni o‘zgartirganingizda `public-site/` ichidagi nusxalarni ham yangilang.** Ushbu arxivda ular avvaldan sinxron qilingan.
 
